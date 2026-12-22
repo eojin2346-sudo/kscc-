@@ -64,8 +64,8 @@ def build_tree_preprocessor(X):
     """트리 모델용 전처리기.
 
     LOG_COLS(alcohol_g_per_week, chol, wbc)도 변환 없이 넣는다. 트리는 단조
-    변환이 필요 없기 때문이다. 원본은 이 세 변수를 num_cols에서 뺀 뒤
-    remainder='drop' 이어서 트리 모델이 받지 못했다.
+    변환이 필요 없기 때문이다. (num_cols 에는 이 세 변수가 빠져 있으므로
+    log_cols 를 따로 더해야 한다. 빼먹으면 remainder='drop' 으로 사라진다.)
     결측은 대치하지 않는다 (RF·XGBoost·CatBoost 모두 NaN을 직접 처리).
     """
     num_cols, log_cols, cat_cols = column_groups(X)
