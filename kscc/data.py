@@ -34,8 +34,8 @@ def load_knhanes(years, data_dir=DATA_DIR, year_col="YEAR", skip_missing=True):
 def filter_population(df, min_age=MIN_AGE):
     """분석 대상: 남성(sex == 1), min_age세 이상.
 
-    원본은 나이 제한이 없어 소아·청소년까지 포함됐다. 소아는 혈액검사와
-    당뇨 진단 문항이 대부분 '비해당'이라 라벨이 0으로 채워진다.
+    소아·청소년은 혈액검사와 당뇨 진단 문항이 대부분 '비해당'이라
+    당뇨 여부를 판정할 근거가 부족해 제외한다.
     """
     age = pd.to_numeric(df["age"], errors="coerce")
     mask = (df["sex"] == 1)

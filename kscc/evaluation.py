@@ -1,7 +1,5 @@
 """평가, 변수 영향력, 과적합 확인, 보정(calibration).
 
-원본 노트북 셀 [5] evaluate_model, [7] 로지스틱 OR, [8] 트리 중요도,
-[9] 상관 히트맵, [14] learning curve, [15] Train/Test AUC, [17] calibration.
 그림 함수는 save_path를 주면 파일로 저장하고, 없으면 화면에 띄운다.
 """
 import matplotlib.pyplot as plt

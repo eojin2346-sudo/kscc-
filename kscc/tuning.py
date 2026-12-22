@@ -1,4 +1,4 @@
-"""하이퍼파라미터 튜닝 (원본 노트북 셀 [12]).
+"""하이퍼파라미터 튜닝.
 
 RandomizedSearchCV, 3-fold 층화 CV, ROC-AUC 기준, 모델별 20회 탐색.
 """
@@ -12,7 +12,7 @@ from .models import LOGISTIC_HAS_PENALTY
 SEARCH_SPACES = {
     "Logistic regression": {
         "log__C": loguniform(1e-2, 1),            # 0.01 ~ 1
-        # L2 고정 (원본: 'log__penalty': ['l2'])
+        # L2 고정
         **({"log__penalty": ["l2"]} if LOGISTIC_HAS_PENALTY else {"log__l1_ratio": [0.0]}),
     },
     "Random Forest": {
